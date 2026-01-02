@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:url("bg.jpg") no-repeat center center fixed;
+  background-size:cover;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* overlay biar teks jelas */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  z-index:-1;
+}
+
+#chat{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  padding:20px;
+  padding-bottom:120px;
+}
+
+.bubble{
+  align-self:flex-end; /* dari kanan */
+  background:rgba(0,0,0,.55);
+  border:2px solid rgba(255,255,255,.7);
+  border-radius:20px 6px 20px 20px;
+  padding:16px;
+  max-width:92%;
+  line-height:1.6;
+  opacity:0;
+  animation:fadeUp .5s ease forwards;
+}
+
+@keyframes fadeUp{
+  from{transform:translateY(20px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+.cursor{
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,50%,100%{opacity:1}
+  25%,75%{opacity:0}
+}
+
+/* efek jatuh */
+.fall{
+  position:fixed;
+  top:-20px;
+  pointer-events:none;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+
+.star{
+  animation:twinkle 1.5s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.3}
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div id="chat"></div>
+
+<!-- MUSIK -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const chat=document.getElementById("chat");
+
+/* TEKS (LENGKAP, TIDAK DIPOTONG) */
+const messages=[
+"Alooo chikolll! 🤗🤍\n\nTetap semangat yaa! Aku tau kamu kuat, meskipun masalah yang datang ngga selalu ringan. Aku selalu ada di sini buat dengerin kamu, nemenin kamu, meskipun cuma dari jauh. Aku ngerti kalau kadang suasana di rumah bikin kamu capek, tapi jangan nyerah yaa! Aku percaya kamu bisa lewatin semuanya. Aku mungkin belum bisa bantu banyak, tapi aku bakal selalu ada buat kamu, kapan pun kamu butuh 🤝",
+"Every day, I’m so proud of you. Aku selalu jatuh cinta lagi dan lagi, dan ngobrol sama kamu tuh bikin aku seneng banget. Walaupun ngga tiap hari rasanya bahagia, tapi selama masih ada kamu, semuanya terasa lebih baik. Jadi, kalau ada apa-apa, cerita aja ke aku, jangan dipendem sendiri 🐣",
+"Terakhir,\nAku sayaanngg banget samaa kamuu! 💐\n\nI lovee youuu forever😍🥺🤍"
+];
+
+/* typing + scroll per huruf */
+function typeBubble(text){
+  return new Promise(resolve=>{
+    const bubble=document.createElement("div");
+    bubble.className="bubble";
+    bubble.style.opacity=1;
+
+    const span=document.createElement("span");
+    const cursor=document.createElement("span");
+    cursor.className="cursor";
+    cursor.textContent="|";
+
+    bubble.appendChild(span);
+    bubble.appendChild(cursor);
+    chat.appendChild(bubble);
+
+    let i=0;
+    const typing=setInterval(()=>{
+      span.innerHTML+=text[i]==="\n"?"<br>":text[i];
+      i++;
+
+      window.scrollTo({
+        top:document.body.scrollHeight,
+        behavior:"smooth"
+      });
+
+      if(i>=text.length){
+        clearInterval(typing);
+        cursor.remove();
+        resolve();
+      }
+    },75);
+  });
+}
+
+async function start(){
+  for(const msg of messages){
+    await typeBubble(msg);
+    await new Promise(r=>setTimeout(r,800));
+  }
+}
+start();
+
+/* LOVE JATUH */
+setInterval(()=>{
+  const l=document.createElement("div");
+  l.textContent="💜";
+  l.className="fall";
+  l.style.left=Math.random()*100+"vw";
+  l.style.fontSize=(14+Math.random()*20)+"px";
+  l.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(l);
+  setTimeout(()=>l.remove(),8000);
+},500);
+
+/* BINTANG JATUH */
+setInterval(()=>{
+  const s=document.createElement("div");
+  s.textContent="✨";
+  s.className="fall star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(10+Math.random()*14)+"px";
+  s.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),7000);
+},700);
+</script>
+
+</body>
+</html>
